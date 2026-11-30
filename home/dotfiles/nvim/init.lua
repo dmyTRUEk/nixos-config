@@ -449,7 +449,10 @@ vim.api.nvim_create_autocmd('FileType', {
 })
 vim.api.nvim_create_autocmd('FileType', {
 	desc = 'set tabs EVERYWHERE EXCEPT (tab = 2 spaces)',
-	pattern = 'haskell',
+	pattern = {
+		'haskell',
+		'lean',
+	},
 	callback = function()
 		vim.opt_local.expandtab = true
 		vim.opt_local.tabstop = 2
@@ -461,7 +464,6 @@ vim.api.nvim_create_autocmd('FileType', {
 	pattern = {
 		'futhark',
 		'kotlin',
-		'lean',
 	},
 	callback = function()
 		vim.opt_local.expandtab = true
@@ -1553,9 +1555,12 @@ require('lazy').setup({
 			-- 'andrewradev/switch.vim',        -- for switch support
 			-- 'tomtom/tcomment_vim',           -- for commenting
 		},
-		opts = { -- see the manual for full configuration options
-			mappings = false,
-		},
+		init = function()
+			---@type lean.Config
+			vim.g.lean_config = { -- see the manual for full configuration options
+				mappings = false,
+			}
+		end,
 	},
 
 }, {
