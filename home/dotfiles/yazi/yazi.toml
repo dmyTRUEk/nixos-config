@@ -88,6 +88,10 @@ url = "*.json"
 use = "text"
 
 [[open.rules]]
+url = "*.md"
+use = "markdown"
+
+[[open.rules]]
 mime = "text/*"
 use = "text"
 
@@ -143,6 +147,15 @@ run = "krita %s"
 
 [[opener.libreoffice]]
 run = "libreoffice %s"
+
+[[opener.markdown]]
+run = "okular %s"
+
+[[opener.markdown]]
+run = "firefox %s"
+
+[[opener.markdown]]
+run = "nvim %s"
 
 [[opener.pdf]]
 run = "zathura %s"
