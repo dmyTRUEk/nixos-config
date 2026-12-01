@@ -409,6 +409,10 @@ vim.filetype.add({
 		fut = 'futhark',
 	},
 })
+-- TODO: unity with up (futhark)?
+vim.filetype.add({
+	extension = { bqn = 'bqn' },
+})
 
 
 
@@ -545,6 +549,21 @@ vim.api.nvim_create_autocmd('VimEnter', {
 vim.api.nvim_create_autocmd('OptionSet', {
 	pattern = 'diff',
 	callback = enable_diff_wrap,
+})
+vim.api.nvim_create_autocmd('FileType', {
+	pattern = 'bqn',
+	callback = function()
+		vim.opt_local.keymap = 'bqn'
+		vim.opt_local.iminsert = 1
+		vim.bo.commentstring = '# %s'
+		if vim.fn.executable('bqnlsp') == 1 then
+			vim.lsp.start({
+				name = 'bqnlsp',
+				cmd = { 'bqnlsp' },
+				root_dir = vim.fs.root(0, { 'flake.nix', '.git' }),
+			})
+		end
+	end,
 })
 
 
