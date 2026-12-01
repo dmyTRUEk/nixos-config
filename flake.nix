@@ -30,7 +30,7 @@
 
 		futhark = {
 			url = "github:diku-dk/futhark";
-			inputs.nixpkgs.follows = "nixpkgs";
+			#inputs.nixpkgs.follows = "nixpkgs";
 		};
 	};
 
