@@ -54,8 +54,6 @@ vim.opt.diffopt:append('followwrap') -- enable wrapping in diff mode
 -- Enable mouse mode, can be useful for resizing splits for example!
 vim.o.mouse = 'a'
 
---'langremap', -- ?
-
 --vim_opt_disable 'modeline'
 
 -- Sync clipboard between OS and Neovim.
@@ -77,20 +75,25 @@ vim.o.scrolloff = 15 -- TODO: use relative
 --timeoutlen = 1000,
 --ttimeoutlen = 0,
 
--- Decrease mapped sequence wait time
+-- Increase mapped sequence wait time
 vim.o.timeoutlen = 3000
 
 vim.o.redrawtime = 10000 -- for giant files
 
---cmdheight = 0, -- TODO: enable
+-- vim.o.cmdheight = 0 -- TODO
 
 -- use ukr in normal mode
 langmap = [[йq,цw,уe,кr,еt,нy,гu,шi,щo,зp,х[,ї],фa,іs,вd,аf,пg,рh,оj,лk,дl,ж\;,є',яz,чx,сc,мv,иb,тn,ьm,б\,,ю.,ЙQ,ЦW,УE,КR,ЕT,НY,ГU,ШI,ЩO,ЗP,Х{,Ї},ФA,ІS,ВD,АF,ПG,РH,ОJ,ЛK,ДL,Ж:,Є",ЯZ,ЧX,СC,МV,ИB,ТN,ЬM,Б<,Ю>]]
 -- brackets-braces swap #dcd00a
 langmap = langmap .. '[{,]},{[,}]'
 vim.o.langmap = langmap
+-- vim.opt.langremap = false
+-- vim.keymap.set({ 'n', 'x', 'o' }, '[', '{', { nowait = true })
+-- vim.keymap.set({ 'n', 'x', 'o' }, ']', '}', { nowait = true })
+-- vim.keymap.set({ 'n', 'x', 'o' }, '{', '[')
+-- vim.keymap.set({ 'n', 'x', 'o' }, '}', ']')
 
--- Don't show the mode, since it's already in the status line
+-- Do/not show the mode, since it's already in the status line
 vim.o.showmode = true
 
 -- Enable break indent
@@ -398,6 +401,20 @@ keymap_x({'gp', 'пз'}, '"_c<C-r>0<esc>') -- paste without copy
 
 keymap_x({'<a-j>', '<a-о>'}, "dpV']=V']")
 keymap_x({'<a-k>', '<a-л>'}, "dkPV']=V']")
+
+-- brackets-braces swap #dcd00a
+-- fix keymaps like ci[ da{ yi[ etc
+local brackets = {
+	['['] = '{',
+	['{'] = '[',
+	[']'] = '}',
+	['}'] = ']',
+}
+for from, to in pairs(brackets) do
+	for _, prefix in ipairs({ 'i', 'a' }) do
+		vim.keymap.set({ 'o', 'x' }, prefix .. to, prefix .. from)
+	end
+end
 
 
 
