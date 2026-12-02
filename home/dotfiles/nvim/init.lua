@@ -454,7 +454,6 @@ vim.api.nvim_create_autocmd('FileType', {
 vim.api.nvim_create_autocmd('FileType', {
 	desc = 'set tabs EVERYWHERE EXCEPT (tab = 2 spaces)',
 	pattern = {
-		'haskell',
 		'lean',
 	},
 	callback = function()
@@ -467,6 +466,7 @@ vim.api.nvim_create_autocmd('FileType', {
 	desc = 'set tabs EVERYWHERE EXCEPT (tab = 4 spaces)',
 	pattern = {
 		'futhark',
+		'haskell',
 		'kotlin',
 	},
 	callback = function()
@@ -677,7 +677,7 @@ require('lazy').setup({
 				rule('(', ')'),
 				rule('[', ']'),
 				rule('{', '}'),
-				rule("'", "'", {'-futhark', '-gitcommit', '-lean', '-tex', '-text', '-typst'}),
+				rule("'", "'", {'-futhark', '-gitcommit', '-haskell', '-lean', '-tex', '-text', '-typst'}),
 				rule('"', '"', {'-tex'}),
 				rule('`', '`', {'-lean'}),
 			}
