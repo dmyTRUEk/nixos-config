@@ -102,7 +102,9 @@
 		jujutsu = { # JJ (rust btw)
 			enable = true;
 			settings = {
-				ui.default-command = ["log" "-T" "my_log"];
+				# TODO?: show both status and my log / non pushed log?
+				ui.default-command = ["status"];
+				# ui.default-command = ["log" "-T" "my_log"];
 				# revsets.log = "all()";
 				# ui.default-command = ["log"  "-r"  "all()"];
 				user.name = "dmyTRUEk";
