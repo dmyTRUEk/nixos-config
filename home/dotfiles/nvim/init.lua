@@ -420,15 +420,12 @@ end
 
 
 
--- "custom" filetype
+-- "custom" filetypes
 vim.filetype.add({
 	extension = {
+		bqn = 'bqn',
 		fut = 'futhark',
 	},
-})
--- TODO: unity with up (futhark)?
-vim.filetype.add({
-	extension = { bqn = 'bqn' },
 })
 
 
@@ -549,17 +546,6 @@ vim.api.nvim_create_autocmd('FileType', {
 		vim.cmd 'set background=light'
 	end
 })
-vim.api.nvim_create_autocmd('BufEnter', {
-	desc = 'set syntax highlight for futhark',
-	pattern = '*.fut',
-	callback = function()
-		-- vim.cmd('setlocal syntax=ocaml') -- bad for (*)
-		-- vim.cmd('setlocal syntax=haskell') -- almost none SH
-		vim.cmd('setlocal syntax=gleam')
-		-- vim.cmd('setlocal syntax=elm')
-		-- vim.cmd('setlocal syntax=sml') -- bad for (*)
-	end
-})
 vim.api.nvim_create_autocmd('VimEnter', {
 	callback = enable_diff_wrap,
 })
@@ -580,6 +566,12 @@ vim.api.nvim_create_autocmd('FileType', {
 				root_dir = vim.fs.root(0, { 'flake.nix', '.git' }),
 			})
 		end
+	end,
+})
+vim.api.nvim_create_autocmd('FileType', {
+	pattern = 'futhark',
+	callback = function()
+		vim.bo.commentstring = '-- %s'
 	end,
 })
 
