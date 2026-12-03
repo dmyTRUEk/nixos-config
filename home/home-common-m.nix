@@ -85,16 +85,10 @@
 
 	xdg = {
 		enable = true;
-		mime.enable = true;
 		mimeApps = {
 			enable = true;
-			# TODO: make yazi open "folders"
-			associations.added = {
-				"x-scheme-handler/tg" = "org.telegram.desktop.desktop";
-				"application/pdf" = "org.pwmt.zathura.desktop";
-			};
+			# TODO: make yazi open "folders"/paths
 			defaultApplications = {
-				"x-scheme-handler/tg" = [ "org.telegram.desktop.desktop" ];
 				"application/pdf" = [ "org.pwmt.zathura.desktop" ];
 				"text/plain" = [ "neovim-in-alacritty.desktop" ];
 				#"application/vnd.oasis.opendocument.text" = [ "" ] # TODO

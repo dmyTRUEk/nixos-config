@@ -255,6 +255,26 @@
 		"$HOME/.cargo/bin"
 	];
 
+	xdg = {
+		enable = true;
+		mimeApps = {
+			enable = true;
+			associations.added = {
+				"x-scheme-handler/tg" = "org.telegram.desktop.desktop";
+				"application/pdf" = "org.pwmt.zathura.desktop";
+			};
+			defaultApplications = {
+				"text/html" = "firefox.desktop";
+				"x-scheme-handler/http" = "firefox.desktop";
+				"x-scheme-handler/https" = "firefox.desktop";
+				"x-scheme-handler/about" = "firefox.desktop";
+				"x-scheme-handler/unknown" = "firefox.desktop";
+				#
+				"x-scheme-handler/tg" = [ "org.telegram.desktop.desktop" ];
+			};
+		};
+	};
+
 	# This value determines the NixOS release from which the default
 	# settings for stateful data, like file locations and database versions
 	# on your system were taken. It‘s perfectly fine and recommended to leave
