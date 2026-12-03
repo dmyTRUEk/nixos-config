@@ -381,10 +381,10 @@ keymap_i({'<c-k>', '<c-л>'}, '<up>')
 keymap_i({'<c-l>', '<c-д>'}, '<right>')
 
 -- brackets-braces swap #dcd00a
---keymap_i('[', '[]<left>')
---keymap_i(']', '{}<left>')
---keymap_i('{', ']')
---keymap_i('}', '}')
+-- keymap_i('[', '[]<left>')
+keymap_i(']', '{}<left>')
+keymap_i('{', ']')
+-- keymap_i('}', '}')
 
 
 
@@ -693,7 +693,7 @@ require('lazy').setup({
 				rule('$', '$', {'tex', 'typst'}),
 				rule('(', ')'),
 				rule('[', ']'),
-				rule('{', '}'),
+				-- rule('{', '}'), -- disabled bc of brackets-braces swap #dcd00a
 				rule("'", "'", {'-futhark', '-gitcommit', '-haskell', '-lean', '-tex', '-text', '-typst'}),
 				rule('"', '"', {'-tex'}),
 				rule('`', '`', {'-lean'}),
