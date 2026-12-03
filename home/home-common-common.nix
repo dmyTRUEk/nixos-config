@@ -3,7 +3,6 @@
 	lib,
 	config,
 	pkgs,
-	peeky,
 	...
 }: {
 	imports = [
@@ -206,7 +205,7 @@
 		godot
 		#zulip
 		#kdePackages.cantor
-		peeky.packages.${stdenv.hostPlatform.system}.default
+		inputs.peeky.packages.${stdenv.hostPlatform.system}.default
 		#kdePackages.korganizer # TODO: show events from google calendar?
 		#kdePackages.plasma-browser-integration # for kdeconnect # TODO?
 
