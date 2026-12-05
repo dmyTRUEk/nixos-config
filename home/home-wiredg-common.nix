@@ -1,6 +1,7 @@
 { pkgs, ... }: {
 	imports = [
 		./programs/android-studio.nix
+		#./programs/bqn.nix
 		./programs/chatgpt.nix
 		./programs/futhark.nix
 		./programs/gnome-boxes.nix
