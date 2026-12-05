@@ -8,7 +8,7 @@
 			'';
 		}))
 
-		opencl-headers ocl-icd  # for opencl
+		opencl-headers ocl-icd  # for opencl?
 		#rocmPackages.clr  # for opencl & hip  # must be specified in project's flake?
 		ispc  # for ispc
 	];
