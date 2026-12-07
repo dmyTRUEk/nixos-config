@@ -59,7 +59,7 @@ highlight default link futharkPunctuation Special
 highlight default link futharkNumber      Number
 highlight default link futharkBoolean     Boolean
 highlight default link futharkBuiltin     Function
-highlight default link futharkMain        Special
+"highlight default link futharkMain        Special
 highlight default link futharkModule      Type
 highlight default link futharkModuleDot   futharkPunctuation
 highlight default link futharkMember      futharkBuiltin
