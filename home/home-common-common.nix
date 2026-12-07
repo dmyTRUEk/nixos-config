@@ -109,6 +109,11 @@
 				user.name = "dmyTRUEk";
 				user.email = "25669613+dmyTRUEk@users.noreply.github.com";
 				# src: https://github.com/jj-vcs/jj/blob/main/cli/src/config/templates.toml , https://docs.jj-vcs.dev/latest/templates/
+				merge-tools.nvim = {
+					program = "nvim";
+					edit-args = ["-d" "$left" "$right"];
+					edit-invocation-mode = "file-by-file";
+				};
 				template-aliases.my_log = ''
 					separate(' ',
 						change_id.shortest(6),
