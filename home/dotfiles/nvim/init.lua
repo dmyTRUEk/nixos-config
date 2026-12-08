@@ -242,7 +242,7 @@ keymap_n('<c-cr>', '<c-6>') -- goto to prev file(buffer?)
 
 -- TODO?: add `zb` == `zw`: spelling bad/wrong
 
-keymap_n('g/m', '/<<<<<<<\\|=======\\|>>>>>>><cr>') -- TODO: only for `.diff` file?
+keymap_n('gm', '/<<<<<<<\\|=======\\|>>>>>>><cr>') -- TODO: only for `.diff` file?
 
 keymap_n('пс', '<Plug>Commentary')
 keymap_n('псс', '<Plug>CommentaryLine') -- comments (gcc)
