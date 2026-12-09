@@ -1591,6 +1591,14 @@ require('lazy').setup({
 		end,
 	},
 
+	{'teamtype/teamtype-nvim',
+		lazy = false,
+		keys = {
+			-- { '<leader>ej', '<cmd>TeamtypeJumpToCursor<cr>' },
+			-- { '<leader>ef', '<cmd>TeamtypeFollow<cr>' },
+		},
+	},
+
 }, {
 	ui = {
 		-- If you are using a Nerd Font: set icons to an empty table which will use the
