@@ -122,6 +122,9 @@ vim.o.inccommand = 'split'
 -- When substituting replace all occurances in a line by default
 vim.o.gdefault = true
 
+-- for git-auto-sync?
+vim.o.autoread = true
+
 
 
 vim.g.relative_scrolloff_percentage = 30
