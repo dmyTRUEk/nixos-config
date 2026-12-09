@@ -94,9 +94,11 @@ on = ["u"]
 run = "shell 'dua i' --block --confirm"
 
 [[mgr.prepend_keymap]]
+on   = ["c", "c"]
 desc = "Copy file using URI (file://)"
-on = ["c", "c"]
-run = """shell 'filename="$1" && wl-copy "file://$filename" --type text/uri-list' --confirm"""
+run  = '''
+shell 'for f in %s; do printf "file://%%s\n" "$f"; done | wl-copy --type text/uri-list'
+'''
 
 [[mgr.prepend_keymap]]
 desc = "Copy Absolute path"
