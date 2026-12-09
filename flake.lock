@@ -34,6 +34,39 @@
         "type": "github"
       }
     },
+    "git-auto-sync": {
+      "inputs": {
+        "git-auto-sync": "git-auto-sync_2",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "path": "flakes/git-auto-sync",
+        "type": "path"
+      },
+      "original": {
+        "path": "flakes/git-auto-sync",
+        "type": "path"
+      },
+      "parent": []
+    },
+    "git-auto-sync_2": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1655991700,
+        "narHash": "sha256-9BvbZ0MwVxvQBdNVHMBxnLV6KezX8hyQNJ96a5vPUO8=",
+        "owner": "GitJournal",
+        "repo": "git-auto-sync",
+        "rev": "4c47abae959b5ae687292cd4895216377e06fa9f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "GitJournal",
+        "repo": "git-auto-sync",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -164,6 +197,7 @@
     "root": {
       "inputs": {
         "futhark": "futhark",
+        "git-auto-sync": "git-auto-sync",
         "home-manager": "home-manager",
         "nix-minecraft": "nix-minecraft",
         "nixpkgs": "nixpkgs_2",

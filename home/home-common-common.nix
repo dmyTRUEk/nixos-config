@@ -176,6 +176,7 @@
 		#}))
 		rsync
 		rink
+		inputs.git-auto-sync.packages.${pkgs.system}.default
 
 		# CLI fun:
 		fortune
