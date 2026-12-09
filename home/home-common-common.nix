@@ -126,7 +126,7 @@
 							label(
 								"my_no_desc_color",
 								if(!self.root(),
-									if(!empty, "", "(empty) ") ++ "(no description set)",
+									if(!empty, "", "(empty) ") ++ "(no description)",
 									"(root)"
 								)
 							)
