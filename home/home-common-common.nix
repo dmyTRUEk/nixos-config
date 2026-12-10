@@ -25,12 +25,13 @@
 
 		git = {
 			enable = true;
-			#extraConfig = {
-			#	credential.helper = "${
-			#		pkgs.git.override { withLibsecret = true; }
-			#	}/bin/git-credential-libsecret";
-			#};
 			signing.format = null; # adopt new behaviour from 25.05
+			package = pkgs.git.override {
+				withLibsecret = true;
+			};
+			settings = {
+				credential.helper = "libsecret";
+			};
 		};
 		zsh = { # only for rare tests
 			enable = true;
