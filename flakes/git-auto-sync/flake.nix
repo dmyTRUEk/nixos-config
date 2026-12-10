@@ -18,15 +18,15 @@
 			src = git-auto-sync;
 			vendorHash = "sha256-I4yikrbxc2QodjJ5eGQfhi7QTLZOlnqgqIRDHSQMaGw=";
 			subPackages = [ "." ];
-			nativeBuildInputs = [ pkgs.makeWrapper ];
+			#nativeBuildInputs = [ pkgs.makeWrapper ];
 			meta.mainProgram = "git-auto-sync";
-			postInstall = ''
-				wrapProgram $out/bin/git-auto-sync \
-				--prefix PATH : ${pkgs.lib.makeBinPath [
-					pkgs.git
-					# pkgs.openssh   # for "git via ssh"
-				]}
-			'';
+			#postInstall = ''
+			#	wrapProgram $out/bin/git-auto-sync \
+			#	--suffix PATH : ${pkgs.lib.makeBinPath [
+			#		pkgs.git
+			#		#pkgs.openssh   # for "git via ssh"
+			#	]}
+			#'';
 		};
 	};
 }
