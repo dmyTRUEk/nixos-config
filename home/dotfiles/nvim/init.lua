@@ -123,7 +123,7 @@ vim.o.inccommand = 'split'
 vim.o.gdefault = true
 
 -- for git-auto-sync?
-vim.o.autoread = true
+-- vim.o.autoread = true
 
 
 

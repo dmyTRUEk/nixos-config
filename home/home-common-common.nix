@@ -176,7 +176,6 @@
 		#}))
 		rsync
 		rink
-		inputs.git-auto-sync.packages.${pkgs.system}.default
 		teamtype
 
 		# CLI fun:

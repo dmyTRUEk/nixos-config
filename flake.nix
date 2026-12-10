@@ -32,11 +32,6 @@
 			url = "github:diku-dk/futhark";
 			#inputs.nixpkgs.follows = "nixpkgs";
 		};
-
-		git-auto-sync = {
-			url = "path:flakes/git-auto-sync";
-			inputs.nixpkgs.follows = "nixpkgs";
-		};
 	};
 
 	outputs = inputs @ {
