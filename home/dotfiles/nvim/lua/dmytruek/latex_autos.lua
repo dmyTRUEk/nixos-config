@@ -60,8 +60,8 @@ func! SetupEverythingForLatex()
     let g:vimtex_view_method = 'zathura'
 
     " for autocompile and sync:
-    let g:is_latex_auto_sync_enabled = 1
-    let g:is_latex_auto_compile_enabled = 1
+    let g:is_latex_auto_sync_enabled = 0
+    let g:is_latex_auto_compile_enabled = 0
 
     autocmd CursorMoved *.tex call LatexSyncFromVimToZathura_async()
     "autocmd CursorMovedI *.tex call LatexSyncFromVimToZathura_async()
