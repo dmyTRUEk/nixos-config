@@ -43,7 +43,7 @@
 				#font_family = "Miracode";
 			in {
 				builtin_box_drawing = true;
-				size = 13.0;
+				size = 12.0;
 				normal      = { family = font_family; style = "Regular"; };
 				bold        = { family = font_family; style = "Bold"; };
 				italic      = { family = font_family; style = "Italic"; };
