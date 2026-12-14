@@ -253,9 +253,9 @@
 	fonts = {
 		fontconfig.enable = true;
 		packages = with pkgs; [
-			jetbrains-mono # pretty ok monospace font
 			nerd-fonts.symbols-only # for icons
 			nerd-fonts.jetbrains-mono
+			nerd-fonts.intone-mono # intel one mono
 			#font-awesome # for icons
 			source-han-serif
 			source-han-sans
