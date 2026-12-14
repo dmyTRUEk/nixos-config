@@ -33,7 +33,11 @@
 
 			font =
 			let
-				font_family = "JetBrains Mono";
+				# check if the font is correct: `fc-match "JetBrains Mono"`
+				font_family = "IntoneMono Nerd Font";
+				#font_family = "IntoneMono Nerd Font Mono"; # same?
+				#font_family = "JetBrainsMono Nerd Font";
+				#font_family = "JetBrainsMono Nerd Font Mono"; # same?
 				#font_family = "Minecraftia";
 				#font_family = "Monocraft";
 				#font_family = "Miracode";
