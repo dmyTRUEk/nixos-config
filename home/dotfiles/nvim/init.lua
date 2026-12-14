@@ -794,6 +794,7 @@ require('lazy').setup({
 				callback = function()
 					set_local('b', '\\textbf{\r}')
 					set_local('c', '\\textcolor{red!90!black}{\r}')
+					set_local('d', '\\dot{\r}')
 					set_local('h', '\\hat{\r}')
 					set_local('i', '\\textit{\r}')
 					set_local('l', '\\\1Name: \1{\r}')
