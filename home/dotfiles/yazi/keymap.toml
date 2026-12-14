@@ -201,6 +201,10 @@ on = ["g", "w"]
 run = ["cd ~/Dropbox/Work"]
 
 [[mgr.prepend_keymap]]
+on = ["g", "W"]
+run = ["cd ~/Documents/MyPapers"]
+
+[[mgr.prepend_keymap]]
 on = ["g", "P"]
 run = "cd ~/Dropbox/Work/papers_and_books"
 

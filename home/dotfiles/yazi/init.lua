@@ -13,11 +13,12 @@ require("sort-rules"):setup {
 			--"Music/", -- end with `/` for all deeper paths too
 		},
 		natural_reverse = {
-			"Pictures/Screenshots/2026",
+			"Documents/MyPapers",
 			"Dropbox/Work/docs/",
 			"Dropbox/Work/files/",
 			"Dropbox/Work/my_files/",
 			"Dropbox/Work/wolfram_mathematica/",
+			"Pictures/Screenshots/2026",
 		},
 	},
 }
