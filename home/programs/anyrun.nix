@@ -37,7 +37,7 @@
 				# "${inputs.anyrun.packages.${pkgs.system}.anyrun}/lib/libtranslate.so"
 			];
 			x = { fraction = .5; };
-			y = { fraction = .5; };
+			y = { fraction = .3; };
 			width = { fraction = .4; };
 			height = { fraction = .5; };
 			hideIcons = false;
