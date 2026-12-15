@@ -690,7 +690,7 @@ require('lazy').setup({
 				rule('[', ']'),
 				-- rule('{', '}'), -- disabled bc of brackets-braces swap #dcd00a
 				rule("'", "'", {'-futhark', '-gitcommit', '-haskell', '-lean', '-tex', '-text', '-typst'}),
-				rule('"', '"', {'-tex'}),
+				-- rule('"', '"', {'-tex'}),
 				rule('`', '`', {'-lean'}),
 			}
 		end
