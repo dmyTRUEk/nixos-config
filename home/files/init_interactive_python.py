@@ -101,6 +101,9 @@ def join(strs: Iterable[str], sep: str = '') -> str:
 def lerp[T](a: T, b: T, t: float) -> T:
 	return a*(1.-t) + b*t
 
+def random_abc(n: int) -> str:
+	return join(choices('abcdefghijklmnopqrstuvwxyz', k=n))
+
 def random_hex(n: int) -> str:
 	return join(choices('0123456789abcdef', k=n))
 
