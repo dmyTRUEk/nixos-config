@@ -849,6 +849,7 @@ require('lazy').setup({
 					set_local('F', '\1Name: \1[\r]')
 					set_local('h', 'hat(\r)')
 					set_local('i', '#emph[\r]')
+					set_local('k', 'ket(\r)')
 					set_local('t', '#text[\r]')
 					set_local('u', '#underline[\r]')
 					set_local('v', 'va(\r)')
