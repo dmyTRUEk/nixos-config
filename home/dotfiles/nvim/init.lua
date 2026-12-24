@@ -148,10 +148,11 @@ keymap = function(mode, keys, action, opts)
 end
 
 keymap_n = function(keys, action) keymap('n', keys, action) end
-keymap_v = function(keys, action) keymap('v', keys, action) end
+--keymap_v = function(keys, action) keymap('v', keys, action) end
 keymap_x = function(keys, action) keymap('x', keys, action) end
 keymap_i = function(keys, action) keymap('i', keys, action) end
-keymap_nv = function(keys, action) keymap_n(keys, action) keymap_v(keys, action) end
+--keymap_nv = function(keys, action) keymap_n(keys, action) keymap_v(keys, action) end
+keymap_nx = function(keys, action) keymap_n(keys, action) keymap_x(keys, action) end
 keymap_n_cmd = function(keys, cmd) keymap_n(keys, '<cmd>' .. cmd .. '<cr>') end
 
 keymap_swap_n = function(k1, k2) vim.keymap.set('n', k1, k2) vim.keymap.set('n', k2, k1) end
@@ -163,16 +164,16 @@ keymap_swap_nv = function(k1, k2) keymap_swap_n(k1, k2) keymap_swap_v(k1, k2) en
 keymap_swap_nv('0', '^')
 keymap_swap_nv("'", '`')
 
-keymap_nv({'<c-j>', '<c-о>'}, '<c-d>zz') -- better move half-page down
-keymap_nv({'<c-k>', '<c-л>'}, '<c-u>zz') -- better move half-page up
-keymap_nv({'<c-m>', '<c-ь>'}, '%')
---keymap_nv('<c-/>', 'gc' or search?) -- TODO
+keymap_nx({'<c-j>', '<c-о>'}, '<c-d>zz') -- better move half-page down
+keymap_nx({'<c-k>', '<c-л>'}, '<c-u>zz') -- better move half-page up
+keymap_nx({'<c-m>', '<c-ь>'}, '%')
+--keymap_nx('<c-/>', 'gc' or search?) -- TODO
 
 -- src: `:h section`
---keymap_nv('[[', '?{<CR>w99[{')
---keymap_nv('][', '/}<CR>b99]}')
---keymap_nv(']]', 'j0[[%/{<CR>')
---keymap_nv('[]', 'k$][%?}<CR>')
+--keymap_nx('[[', '?{<CR>w99[{')
+--keymap_nx('][', '/}<CR>b99]}')
+--keymap_nx(']]', 'j0[[%/{<CR>')
+--keymap_nx('[]', 'k$][%?}<CR>')
 
 
 
@@ -391,12 +392,12 @@ keymap_i('{', ']')
 
 
 
-keymap_v('-', '$h') -- better $
----keymap_v({'S', 'І'}, ':sort<cr>') -- disabled here, enabled in the end #a484a5
-keymap_v('<c-n>', ':norm 0')
+keymap_x('-', '$h') -- better $
+---keymap_x({'S', 'І'}, ':sort<cr>') -- disabled here, enabled in the end #a484a5
+keymap_x('<c-n>', ':norm 0')
 
-keymap_v({'<a-h>', '<a-р>'}, '<gv')
-keymap_v({'<a-l>', '<a-д>'}, '>gv')
+keymap_x({'<a-h>', '<a-р>'}, '<gv')
+keymap_x({'<a-l>', '<a-д>'}, '>gv')
 
 
 
@@ -709,9 +710,9 @@ require('lazy').setup({
 			keymap_n({'yss', 'ніі'}, '<Plug>Yssurround')
 			keymap_n({'ySs', 'нІі'}, '<Plug>YSsurround')
 			keymap_n({'ySS', 'нІІ'}, '<Plug>YSsurround')
-			-- TODO?: use `keymap_x`?
-			keymap_v({'s', 'і'}, '<Plug>VSurround') -- instead of `S` #a484a5
-			keymap_v({'gs', 'пі'}, '<Plug>VgSurround')
+			-- TODO?: use `keymap_x` or `keymap_v`?
+			keymap_x({'s', 'і'}, '<Plug>VSurround') -- instead of `S` #a484a5
+			keymap_x({'gs', 'пі'}, '<Plug>VgSurround')
 			local function set(scope, char, surround_expression)
 				vim[scope]['surround_'..vim.fn.char2nr(char)] = surround_expression
 			end
@@ -860,7 +861,7 @@ require('lazy').setup({
 	},
 	{'tommcdo/vim-exchange', -- exchange selections
 		config = function()
-			keymap_v({'x', 'ч'}, '<Plug>(Exchange)')
+			keymap_x({'x', 'ч'}, '<Plug>(Exchange)')
 		end
 	},
 	'tpope/vim-repeat', -- enable repeat for plugins
@@ -1645,5 +1646,5 @@ require 'dmytruek.blockmarks'
 
 
 
-keymap_v({'S', 'І'}, ':sort<cr>') -- its here to override map by surround #a484a5
+keymap_x({'S', 'І'}, ':sort<cr>') -- its here to override map by surround #a484a5
 
