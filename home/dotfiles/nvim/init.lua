@@ -84,10 +84,10 @@ vim.o.redrawtime = 10000 -- for giant files
 
 -- use ukr in normal mode
 langmap = [[йq,цw,уe,кr,еt,нy,гu,шi,щo,зp,х[,ї],фa,іs,вd,аf,пg,рh,оj,лk,дl,ж\;,є',яz,чx,сc,мv,иb,тn,ьm,б\,,ю.,ЙQ,ЦW,УE,КR,ЕT,НY,ГU,ШI,ЩO,ЗP,Х{,Ї},ФA,ІS,ВD,АF,ПG,РH,ОJ,ЛK,ДL,Ж:,Є",ЯZ,ЧX,СC,МV,ИB,ТN,ЬM,Б<,Ю>]]
--- brackets-braces swap #dcd00a
-langmap = langmap .. '[{,]},{[,}]'
+-- brackets-braces swap #bbswap
+langmap = langmap .. ',' .. '[{,]},{[,}]'
 vim.o.langmap = langmap
--- vim.opt.langremap = false
+vim.opt.langremap = false
 -- vim.keymap.set({ 'n', 'x', 'o' }, '[', '{', { nowait = true })
 -- vim.keymap.set({ 'n', 'x', 'o' }, ']', '}', { nowait = true })
 -- vim.keymap.set({ 'n', 'x', 'o' }, '{', '[')
@@ -384,7 +384,7 @@ keymap_i({'<c-j>', '<c-о>'}, '<down>')
 keymap_i({'<c-k>', '<c-л>'}, '<up>')
 keymap_i({'<c-l>', '<c-д>'}, '<right>')
 
--- brackets-braces swap #dcd00a
+-- brackets-braces swap #bbswap
 -- keymap_i('[', '[]<left>')
 keymap_i(']', '{}<left>')
 keymap_i('{', ']')
@@ -405,20 +405,6 @@ keymap_x({'gp', 'пз'}, '"_c<C-r>0<esc>') -- paste without copy
 
 keymap_x({'<a-j>', '<a-о>'}, "dpV']=V']")
 keymap_x({'<a-k>', '<a-л>'}, "dkPV']=V']")
-
--- brackets-braces swap #dcd00a
--- fix keymaps like ci[ da{ yi[ etc
-local brackets = {
-	['['] = '{',
-	['{'] = '[',
-	[']'] = '}',
-	['}'] = ']',
-}
-for from, to in pairs(brackets) do
-	for _, prefix in ipairs({ 'i', 'a' }) do
-		vim.keymap.set({ 'o', 'x' }, prefix .. to, prefix .. from)
-	end
-end
 
 
 
@@ -685,11 +671,17 @@ require('lazy').setup({
 				ignored_next_char = '',
 			})
 			nap.clear_rules()
+			--
+			-- brackets-braces swap #bbswap
+			local braces = rule('{', '}')
+			braces.key_map = nil
+			--
 			nap.add_rules {
 				rule('$', '$', {'tex', 'typst'}),
 				rule('(', ')'),
 				rule('[', ']'),
-				-- rule('{', '}'), -- disabled bc of brackets-braces swap #dcd00a
+				-- rule('{', '}'), -- disabled bc of brackets-braces swap #bbswap
+				braces,
 				rule("'", "'", {'-futhark', '-gitcommit', '-haskell', '-lean', '-tex', '-text', '-typst'}),
 				rule('"', '"'),
 				rule('`', '`', {'-lean', '-tex'}),
@@ -702,9 +694,40 @@ require('lazy').setup({
 			vim.g.surround_no_mappings = 1
 			-- src: https://github.com/tpope/vim-surround/blob/master/plugin/surround.vim
 			-- set "custom" maps:
-			keymap_n({'ds', 'ві'}, '<Plug>Dsurround')
-			keymap_n({'cs', 'сі'}, '<Plug>Csurround')
-			keymap_n({'cS', 'сІ'}, '<Plug>CSurround')
+			--
+			--keymap_n({'ds', 'ві'}, '<Plug>Dsurround')
+			--keymap_n({'cs', 'сі'}, '<Plug>Csurround')
+			--keymap_n({'cS', 'сІ'}, '<Plug>CSurround')
+			--
+			local swap = {
+				[']'] = '{',
+				['{'] = ']',
+			}
+			local function map_target(keys, plug)
+				local function read()
+					local prefix, c = '', vim.fn.getcharstr()
+					-- Preserve counts, e.g. ds2]
+					while c:match('^%d$') do
+						prefix, c = prefix .. c, vim.fn.getcharstr()
+					end
+					-- Preserve space modifier
+					if c == ' ' then
+						prefix, c = prefix .. c, vim.fn.getcharstr()
+					end
+					if c == '\27' or c == '\3' then return c end
+					return vim.keycode(plug) .. prefix .. (swap[c] or c)
+				end
+				for _, lhs in ipairs(keys) do
+					vim.keymap.set('n', lhs, read, {
+						expr = true,
+						replace_keycodes = false,
+					})
+				end
+			end
+			map_target({'ds', 'ві'}, '<Plug>Dsurround')
+			map_target({'cs', 'сі'}, '<Plug>Csurround')
+			map_target({'cS', 'сІ'}, '<Plug>CSurround')
+			--
 			keymap_n({'ys', 'ні'}, '<Plug>Ysurround')
 			keymap_n({'yS', 'нІ'}, '<Plug>YSurround')
 			keymap_n({'yss', 'ніі'}, '<Plug>Yssurround')
@@ -714,6 +737,7 @@ require('lazy').setup({
 			keymap_x({'s', 'і'}, '<Plug>VSurround') -- instead of `S` #a484a5
 			keymap_x({'gs', 'пі'}, '<Plug>VgSurround')
 			local function set(scope, char, surround_expression)
+				char = swap[char] or char -- #bbswap
 				vim[scope]['surround_'..vim.fn.char2nr(char)] = surround_expression
 			end
 			local function set_global(char, surround_expression)
@@ -1647,4 +1671,21 @@ require 'dmytruek.blockmarks'
 
 
 keymap_x({'S', 'І'}, ':sort<cr>') -- its here to override map by surround #a484a5
+
+
+
+-- brackets-braces swap #bbswap
+-- fix keymaps like ci[ da{ yi[ etc
+local brackets = {
+	-- After langmap → desired character
+	['{'] = '[',
+	['}'] = '{',
+	['['] = ']',
+	[']'] = '}',
+}
+for from, to in pairs(brackets) do
+	for _, prefix in ipairs({ 'i', 'a' }) do
+		vim.keymap.set({ 'o', 'x' }, prefix .. from, prefix .. to)
+	end
+end
 
