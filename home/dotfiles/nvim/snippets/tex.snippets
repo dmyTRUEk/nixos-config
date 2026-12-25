@@ -40,6 +40,8 @@ snippet bbt "big brackets < > (avg)" i
 	\left< $1 \right>
 snippet bel "below = underset{...}{...}" i
 	\underset{$1}{$2}
+snippet br "\bra{|}" i
+	\bra{$1}
 # CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC
 snippet ca "cases = begin{cases} ... end{}"
 	\begin{cases}
@@ -150,6 +152,8 @@ snippet it "itemize = begin{itemize} ... end{}" b
 	\end{itemize}
 # JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
 # KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK
+snippet ke "\ket{|}" i
+	\ket{$1}
 # LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
 snippet lap "laplace = Δ" i
 	\Delta
@@ -249,7 +253,7 @@ snippet und "underset{...}{...}" i
 	\underset{$1}{$2}
 # VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV
 snippet v "vector" i
-	\vec
+	\vec{$1}
 snippet ve "long vector" i
 	\overrightarrow{$1}
 # also named `cp`
