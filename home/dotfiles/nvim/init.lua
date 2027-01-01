@@ -566,6 +566,12 @@ vim.api.nvim_create_autocmd('FileType', {
 		vim.bo.commentstring = '-- %s'
 	end,
 })
+vim.api.nvim_create_autocmd('FileType', {
+	pattern = 'python',
+	callback = function()
+		keymap_n_cmd('<leader>c', 'update | !python3 %:p:S', { buffer = true })
+	end,
+})
 
 
 
