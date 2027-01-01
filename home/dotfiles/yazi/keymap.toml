@@ -218,7 +218,7 @@ run = "cd ~/Pictures"
 
 [[mgr.prepend_keymap]]
 on = ["g", "s"]
-run = "cd ~/Pictures/Screenshots/2026"
+run = "cd ~/Pictures/Screenshots/2027"
 
 [[mgr.prepend_keymap]]
 on = ["g", "v"]

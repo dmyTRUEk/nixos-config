@@ -18,7 +18,7 @@ require("sort-rules"):setup {
 			"Dropbox/Work/files/",
 			"Dropbox/Work/my_files/",
 			"Dropbox/Work/wolfram_mathematica/",
-			"Pictures/Screenshots/2026",
+			"Pictures/Screenshots/",
 		},
 	},
 }
