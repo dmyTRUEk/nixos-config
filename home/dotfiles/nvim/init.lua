@@ -147,22 +147,24 @@ keymap = function(mode, keys, action, opts)
 	end
 end
 
-keymap_n = function(keys, action) keymap('n', keys, action) end
+keymap_n = function(keys, action, opts) keymap('n', keys, action, opts) end
 --keymap_v = function(keys, action) keymap('v', keys, action) end
-keymap_x = function(keys, action) keymap('x', keys, action) end
-keymap_i = function(keys, action) keymap('i', keys, action) end
---keymap_nv = function(keys, action) keymap_n(keys, action) keymap_v(keys, action) end
-keymap_nx = function(keys, action) keymap_n(keys, action) keymap_x(keys, action) end
-keymap_n_cmd = function(keys, cmd) keymap_n(keys, '<cmd>' .. cmd .. '<cr>') end
+keymap_x = function(keys, action, opts) keymap('x', keys, action, opts) end
+keymap_i = function(keys, action, opts) keymap('i', keys, action, opts) end
+--keymap_nv = function(keys, action, opts) keymap_n(keys, action, opts) keymap_v(keys, action, opts) end
+keymap_nx = function(keys, action, opts) keymap_n(keys, action, opts) keymap_x(keys, action, opts) end
+keymap_n_cmd = function(keys, cmd, opts) keymap_n(keys, '<cmd>' .. cmd .. '<cr>', opts) end
 
-keymap_swap_n = function(k1, k2) vim.keymap.set('n', k1, k2) vim.keymap.set('n', k2, k1) end
-keymap_swap_v = function(k1, k2) vim.keymap.set('v', k1, k2) vim.keymap.set('v', k2, k1) end
-keymap_swap_nv = function(k1, k2) keymap_swap_n(k1, k2) keymap_swap_v(k1, k2) end
+keymap_swap_n = function(k1, k2) keymap_n(k1, k2) keymap_n(k2, k1) end
+--keymap_swap_v = function(k1, k2) keymap_v(k1, k2) keymap_v(k2, k1) end
+keymap_swap_x = function(k1, k2) keymap_x(k1, k2) keymap_x(k2, k1) end
+--keymap_swap_nv = function(k1, k2) keymap_swap_n(k1, k2) keymap_swap_v(k1, k2) end
+keymap_swap_nx = function(k1, k2) keymap_swap_n(k1, k2) keymap_swap_x(k1, k2) end
 
 
 
-keymap_swap_nv('0', '^')
-keymap_swap_nv("'", '`')
+keymap_swap_nx('0', '^')
+keymap_swap_nx("'", '`')
 
 keymap_nx({'<c-j>', '<c-о>'}, '<c-d>zz') -- better move half-page down
 keymap_nx({'<c-k>', '<c-л>'}, '<c-u>zz') -- better move half-page up
